@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e8edf2">
+<title>Fuel Uplift Calculator</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#17212b;background:#eef1f4}*{box-sizing:border-box}body{margin:0;padding:14px;max-width:620px;margin-inline:auto}.sheet{background:#fff;border:1px solid #89939d;box-shadow:0 2px 9px #00000012}.heading{padding:15px 12px;text-align:center;font-weight:800;letter-spacing:1.5px;border-bottom:2px solid #596571;background:#e8edf2}.band{background:#dce3e9;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:9px 10px;border-bottom:1px solid #89939d}.row{display:grid;grid-template-columns: minmax(118px,1.1fr) minmax(0,1fr);border-bottom:1px solid #89939d;min-height:60px}.label{padding:12px 10px;display:flex;align-items:center;font-weight:700;border-right:1px solid #89939d;background:#f7f8f9}.cell{padding:8px 10px;display:flex;align-items:center;justify-content:flex-end;min-width:0}.cell input{width:100%;min-width:0;border:1px solid #aeb8c1;border-radius:4px;padding:10px;font-size:17px;text-align:right;background:#fff;color:#15212b}.cell input:focus{outline:2px solid #4d86b5;border-color:#4d86b5}.units{font-size:11px;color:#5d6872;margin-left:7px;white-space:nowrap}.tank-head,.tank-row{display:grid;grid-template-columns:repeat(3,1fr)}.tank-head div{padding:9px 7px;text-align:center;font-weight:700;background:#e8edf2;border-right:1px solid #89939d}.tank-head div:last-child,.tank-row>div:last-child{border-right:0}.tank-row>div{padding:9px 7px;border-right:1px solid #89939d;border-bottom:1px solid #89939d}.tank-row input{width:100%;min-width:0;border:1px solid #aeb8c1;border-radius:4px;padding:10px 5px;text-align:right;font-size:17px}.tank-row input:focus{outline:2px solid #4d86b5}.calc-grid{display:grid;grid-template-columns: .8fr 1.1fr 1.1fr;border-bottom:1px solid #89939d}.calc-grid>div{border-right:1px solid #89939d;min-width:0}.calc-grid>div:last-child{border-right:0}.colhead{background:#e8edf2;text-align:center;font-weight:700;padding:9px 4px;border-bottom:1px solid #89939d}.calc-cell{padding:10px 7px;min-height:72px;border-bottom:1px solid #c5ccd2}.calc-cell:last-child{border-bottom:0}.calc-cell small{display:block;color:#58636d;font-weight:700;margin-bottom:7px}.calc-cell output{display:block;text-align:right;font-weight:700;font-size:17px;overflow-wrap:anywhere}.calc-cell input{width:100%;min-width:0;padding:9px 5px;border:1px solid #aeb8c1;border-radius:4px;text-align:right;font-size:16px}.sgbox{padding:10px 7px;display:flex;flex-direction:column;justify-content:center;gap:8px}.sgbox label{font-size:12px;font-weight:700}.sgbox input{width:100%;padding:10px 5px;border:1px solid #aeb8c1;border-radius:4px;text-align:right;font-size:16px}.total{display:flex;justify-content:space-between;align-items:center;padding:15px 12px;background:#e8edf2;font-weight:800;font-size:16px}.total output{font-size:22px;font-variant-numeric:tabular-nums}.actions{display:flex;gap:9px;padding:12px}.actions button{flex:1;padding:12px;border:1px solid #8a969f;border-radius:5px;background:#f4f6f8;font-weight:700;font-size:14px}.note{font-size:11px;color:#66717b;padding:0 12px 12px;line-height:1.4}.invalid{color:#b42318!important}.within-limit{color:#16803c!important}.over-limit{color:#c62828!important}@media(max-width:360px){body{padding:7px}.row{grid-template-columns:105px 1fr}.label{padding:9px 7px;font-size:13px}.tank-row>div{padding:7px 4px}.tank-row input{font-size:15px}.calc-cell{padding:8px 4px}.calc-cell output{font-size:15px}}
+</style>
+</head>
+<body>
+<main class="sheet">
+ <header class="heading">FUEL UPLIFT CALCULATOR</header>
+ <section>
+  <div class="band">Arrival</div>
+  <div class="tank-head"><div>LH (KG)</div><div>CTR (KG)</div><div>RH (KG)</div></div>
+  <div class="tank-row"><div><input id="arrivalLh" type="number" inputmode="decimal" step="any" value="0" aria-label="Arrival LH kilograms"></div><div><input id="arrivalCtr" type="number" inputmode="decimal" step="any" value="0" aria-label="Arrival CTR kilograms"></div><div><input id="arrivalRh" type="number" inputmode="decimal" step="any" value="0" aria-label="Arrival RH kilograms"></div></div>
+  <div class="row"><div class="label">Arrival Total</div><div class="cell"><output id="arrival" style="font-size:19px;font-weight:800;font-variant-numeric:tabular-nums">0.00</output><span class="units">KG</span></div></div>
+ </section>
+ <section>
+  <div class="band">Plan Uplift / Uplift</div>
+  <div class="calc-grid">
+   <div><div class="colhead">SG</div><div class="sgbox"><label for="sg">Specific Gravity</label><input id="sg" type="number" inputmode="decimal" step="any" value="0.79"></div></div>
+   <div><div class="colhead">LT</div><div class="calc-cell"><small>Plan Uplift LT</small><output id="planLt">0.00</output></div><div class="calc-cell"><small>Uplift LT</small><input id="upliftLt" type="number" inputmode="decimal" step="any" value="0" aria-label="Uplift litres"></div></div>
+   <div><div class="colhead">KG</div><div class="calc-cell"><small>Plan Uplift KG</small><output id="planKg">0.00</output></div><div class="calc-cell"><small>Uplift KG</small><output id="upliftKg">0.00</output></div></div>
+  </div>
+ </section>
+ <section>
+  <div class="band">Tank distribution</div>
+  <div class="tank-head"><div>LH (KG)</div><div>CTR (KG)</div><div>RH (KG)</div></div>
+  <div class="tank-row"><div><input id="lh" type="number" inputmode="decimal" step="any" value="0" aria-label="LH kilograms"></div><div><input id="ctr" type="number" inputmode="decimal" step="any" value="0" aria-label="CTR kilograms"></div><div><input id="rh" type="number" inputmode="decimal" step="any" value="0" aria-label="RH kilograms"></div></div>
+  <div class="total"><span>Post Uplift Total</span><output id="postTotal">0.00 KG</output></div>
+ </section>
+ <div class="actions"><button id="reset" type="button">Reset values</button></div>
+ <p class="note">Arrival Total = Arrival LH + Arrival CTR + Arrival RH. Post Uplift Total = LH + CTR + RH. Plan Uplift KG = Post Uplift Total − Arrival Total. Plan Uplift LT = Plan Uplift KG ÷ SG. Uplift KG = Uplift LT × SG.</p>
+</main>
+<script>
+const ids=['arrivalLh','arrivalCtr','arrivalRh','sg','upliftLt','lh','ctr','rh'];const el=id=>document.getElementById(id);const value=id=>{const v=el(id).value;return v.trim()===''?0:Number(v)};const fmt=n=>Number.isFinite(n)?n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+function calculate(){const sg=value('sg'),arrival=value('arrivalLh')+value('arrivalCtr')+value('arrivalRh'),post=value('lh')+value('ctr')+value('rh'),plan=post-arrival;el('arrival').textContent=fmt(arrival);el('postTotal').textContent=fmt(post)+' KG';el('planKg').textContent=fmt(plan);el('planLt').textContent=sg>0?fmt(plan/sg):'—';const upliftKg=value('upliftLt')*sg;el('upliftKg').textContent=fmt(upliftKg);const difference=Math.abs(plan-upliftKg);const statusClass=difference<=200?'within-limit':'over-limit';['planKg','upliftKg'].forEach(id=>{el(id).classList.remove('within-limit','over-limit');el(id).classList.add(statusClass)});el('planLt').classList.toggle('invalid',sg<=0)}
+ids.forEach(id=>el(id).addEventListener('input',calculate));el('reset').addEventListener('click',()=>{ids.forEach(id=>el(id).value=id==='sg'?'0.79':'');calculate()});calculate();
+</script>
+</body></html>

@@ -1,0 +1,14 @@
+Fuel Uplift Calculator — projeto Android
+
+Este pacote contém a estrutura do projeto Android diretamente na raiz,
+incluindo o workflow do GitHub Actions em .github/workflows/build-apk.yml.
+
+Para colocar no GitHub:
+1. Extrair este ZIP.
+2. Carregar TODOS os ficheiros e pastas do conteúdo extraído para a raiz do repositório,
+   preservando a pasta oculta .github.
+3. Fazer Commit changes.
+4. Abrir Actions e aguardar Build Fuel Uplift APK.
+5. Descarregar o artefacto Fuel-Uplift-Calculator-APK.
+
+O ícone foi substituído pela imagem de avião + calculadora fornecida pelo utilizador.
